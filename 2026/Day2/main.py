@@ -18,3 +18,15 @@ for char in path:
     prevIndex=letters[char]
     #print("dist: ",dist)
 print(dist)
+
+## PART TWO ##
+path = (base_path / "exinput_pt2.txt").read_text()
+longestPath = path[0]
+
+for i in range(len(path)):
+    print(path[i])
+    nextIndex=path[i+1:].find(path[i])
+    if(nextIndex):
+        longestPath+=path[nextIndex]
+        path = path[:nextIndex]+path[nextIndex+1:]
+print(longestPath)
